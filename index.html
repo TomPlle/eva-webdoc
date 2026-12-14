@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EVA — Au cœur de l'arène · Web-documentaire</title>
+  <meta name="description" content="Web-documentaire étudiant sur EVA, un e-sport en réalité virtuelle pratiqué debout et en équipe : témoignages d'un Game Master et de joueurs.">
+  <meta name="theme-color" content="#0b0b10">
+
+  <!-- Aperçu de partage (Discord, WhatsApp, LinkedIn, Facebook, X…)
+       ⚠ Une fois le site en ligne, remplace "img/partage.jpg" par l'adresse COMPLÈTE de l'image
+       (ex. https://ton-site.netlify.app/img/partage.jpg) et complète og:url :
+       la plupart des réseaux n'affichent pas l'image avec un chemin relatif. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="EVA — le doc">
+  <meta property="og:title" content="EVA — Au cœur de l'arène">
+  <meta property="og:description" content="Web-documentaire étudiant sur EVA, un e-sport en réalité virtuelle pratiqué debout et en équipe : témoignages d'un Game Master et de joueurs.">
+  <meta property="og:image" content="img/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Des joueurs équipés de casques de réalité virtuelle dans l'arène EVA, avec le titre « EVA, au cœur de l'arène ».">
+  <!-- <meta property="og:url" content="https://ton-site.netlify.app/"> -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EVA — Au cœur de l'arène">
+  <meta name="twitter:description" content="Web-documentaire étudiant sur l'e-sport en réalité virtuelle : un Game Master et des joueurs témoignent.">
+  <meta name="twitter:image" content="img/partage.jpg">
+
+  <!-- Applique le thème avant l'affichage pour éviter un flash blanc/noir -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('eva-theme');
+        var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        if (localStorage.getItem('eva-bigtext') === '1') document.documentElement.classList.add('big-text');
+        if (localStorage.getItem('eva-motion') === 'reduce') document.documentElement.classList.add('reduce-motion');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- ============ EN-TÊTE ============ -->
+  <header class="site-header" id="haut">
+    <div class="container header-inner">
+      <a class="brand" href="#haut" aria-label="EVA, le web-documentaire — retour en haut">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 3 37 35H3Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M20 17v9" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">EVA<span class="brand-sub">le doc</span></span>
+      </a>
+
+      <nav class="main-nav" id="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#ecouter">Écouter</a></li>
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#photos">Photos</a></li>
+          <li><a href="#interviews">Interviews</a></li>
+          <li><a href="#donnees">Chiffres</a></li>
+          <li><a href="#lexique">Lexique</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button class="tool-btn" id="textSizeBtn" type="button" aria-pressed="false" title="Agrandir le texte">
+          <span aria-hidden="true" class="tool-aa">A<small>A</small></span>
+          <span class="sr-only">Agrandir le texte</span>
+        </button>
+        <button class="tool-btn" id="motionBtn" type="button" aria-pressed="false" title="Réduire les animations">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12c3-6 6-6 9 0s6 6 9 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="sr-only">Réduire les animations</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Passer en mode jour">
+          <span class="theme-track" aria-hidden="true">
+            <span class="theme-thumb">
+              <svg class="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+            </span>
+          </span>
+          <span class="theme-label" aria-hidden="true">Nuit</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-lines" aria-hidden="true"></span>
+          <span class="sr-only">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="img/arena-loop-poster.jpg">
+          <source src="video/arena-loop.mp4" type="video/mp4">
+        </video>
+        <div class="hero-shade"></div>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <p class="kicker reveal"><span class="dot" aria-hidden="true"></span> Web-documentaire · SAE 302</p>
+        <h1 id="hero-title" class="hero-title reveal">
+          <span class="hero-eva">EVA</span>
+          <span class="hero-line">Au cœur de <em>l'arène</em></span>
+        </h1>
+        <!-- Chapeau d'ensemble du webdocumentaire (obligatoire) -->
+        <p class="hero-lead reveal">
+          À Nanteuil-lès-Meaux (Seine-et-Marne), l'arène EVA propose des parties de tir en équipe
+          en réalité virtuelle&nbsp;: casque sur les yeux, les joueurs se déplacent réellement dans une grande salle.
+          Simple loisir ou véritable e-sport&nbsp;? Nous avons suivi une partie et interrogé un Game Master
+          et trois joueurs pour comprendre ce qui se joue <strong>sous le casque</strong>.
+        </p>
+        <div class="hero-ctas reveal">
+          <a class="btn btn-primary" href="#ecouter">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="5" height="8" rx="2" fill="currentColor"/><rect x="16" y="13" width="5" height="8" rx="2" fill="currentColor"/></svg>
+            Écouter : Qu'est-ce que EVA&nbsp;?
+          </a>
+          <a class="btn btn-ghost" href="#articles">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 12h8M8 16h8M8 8h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Lire les articles
+          </a>
+        </div>
+
+        <!-- Petit tableau des scores façon HUD (décoratif) -->
+        <div class="scoreboard reveal" aria-hidden="true">
+          <span class="team team-a">Alliance</span>
+          <span class="score"><b class="sa">07</b><i>02:27</i><b class="sb">14</b></span>
+          <span class="team team-b">Rebels</span>
+        </div>
+      </div>
+
+      <button class="hero-pause" id="heroPause" type="button" aria-pressed="false">
+        <svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>
+        <svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <span class="hero-pause-label">Mettre la vidéo de fond en pause</span>
+      </button>
+
+      <a class="scroll-cue" href="#ecouter" aria-label="Descendre vers la suite">
+        <span aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- Bandeau défilant inspiré des murs de l'arène -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Réalité virtuelle</span><span class="sep">◆</span>
+        <span>Free roam</span><span class="sep">▲</span>
+        <span>E-sport</span><span class="sep">◆</span>
+        <span>Game Master</span><span class="sep">▲</span>
+        <span>Joueurs</span><span class="sep">◆</span>
+        <span>Compétition</span><span class="sep">▲</span>
+        <span>Réalité virtuelle</span><span class="sep">◆</span>
+        <span>Free roam</span><span class="sep">▲</span>
+        <span>E-sport</span><span class="sep">◆</span>
+        <span>Game Master</span><span class="sep">▲</span>
+        <span>Joueurs</span><span class="sep">◆</span>
+        <span>Compétition</span><span class="sep">▲</span>
+      </div>
+    </div>
+
+    <!-- ============ 01 · ÉCOUTER ============ -->
+    <section class="section section-alt" id="ecouter" aria-labelledby="t-ecouter">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">01</span>
+          <p class="eyebrow">Reportage sonore</p>
+          <h2 id="t-ecouter">L'arène, à l'oreille</h2>
+          <p class="section-intro">Avant d'entrer, écoutez. Un Game Master présente le principe d'EVA&nbsp;: un jeu vidéo d'équipe où l'on se déplace pour de vrai.</p>
+        </header>
+
+        <div class="player reveal" id="player" role="region" aria-label="Lecteur audio : Qu'est-ce que EVA ?">
+          <div class="player-main">
+            <p class="player-kicker">Extrait audio · Podcast</p>
+            <h3 class="player-title" id="pTitle">Qu'est-ce que EVA&nbsp;?</h3>
+            <p class="player-desc" id="pDesc">Extrait enregistré dans l'arène&nbsp;: le fonctionnement d'EVA, expliqué par un Game Master.</p>
+
+            <div class="wave" id="wave">
+              <div class="wave-bars" id="waveBars" aria-hidden="true"></div>
+              <label class="sr-only" for="pSeek">Position dans l'extrait</label>
+              <input class="wave-range" id="pSeek" type="range" min="0" max="1000" value="0" step="1" aria-valuetext="0:00 sur 0:00">
+            </div>
+            <div class="player-times" aria-hidden="true">
+              <span id="pCurrent">0:00</span>
+              <span id="pDuration">0:00</span>
+            </div>
+
+            <div class="player-bottom">
+              <div class="player-controls">
+                <button class="ctrl" id="pBack" type="button" aria-label="Reculer de 10 secondes">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8Z" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor">10</text></svg>
+                </button>
+                <button class="ctrl ctrl-main" id="pPlay" type="button" aria-label="Lecture">
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+                </button>
+                <button class="ctrl" id="pFwd" type="button" aria-label="Avancer de 10 secondes">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8Z" fill="currentColor"/><text x="12" y="16" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor">10</text></svg>
+                </button>
+              </div>
+
+              <div class="player-extra">
+                <button class="chip" id="pSpeed" type="button" aria-label="Vitesse de lecture : 1 fois">1×</button>
+                <div class="volume">
+                  <button class="ctrl ctrl-sm" id="pMute" type="button" aria-label="Couper le son" aria-pressed="false">
+                    <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <svg class="i-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="m16 9 5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </button>
+                  <label class="sr-only" for="pVolume">Volume</label>
+                  <input class="vol-range" id="pVolume" type="range" min="0" max="100" value="90" style="--val:90%">
+                </div>
+              </div>
+            </div>
+
+
+            <p class="sr-only" id="pStatus" aria-live="polite"></p>
+            <audio id="audio" preload="metadata" src="audio/qu-est-ce-que-eva.mp3"></audio>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 · LES ARTICLES ============ -->
+    <section class="section" id="articles" aria-labelledby="t-articles">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">02</span>
+          <p class="eyebrow">Les articles</p>
+          <h2 id="t-articles">Quatre regards sur l'arène</h2>
+          <p class="section-intro">Une enquête, un portrait, un entretien et une analyse&nbsp;: chaque membre de l'équipe a choisi un angle pour raconter EVA.</p>
+        </header>
+
+        <div class="art-grid">
+          <article class="art-card reveal" aria-labelledby="art-title-1">
+            <div class="art-top">
+              <span class="art-angle">Enquête</span>
+              <span class="art-num" aria-hidden="true">01</span>
+            </div>
+            <h3 class="art-title" id="art-title-1">L'e-sport en réalité virtuelle, de quoi parle-t-on&nbsp;?</h3>
+            <p class="art-byline">Par <span class="ph">[Prénom Nom]</span></p>
+            <p class="art-chapo"><span class="ph">[Chapeau de l'article : 2 à 3 phrases qui donnent l'essentiel et donnent envie de lire.]</span></p>
+            <!-- ⚠ Bloc de travail : à supprimer avant le rendu -->
+            <div class="todo">
+              <strong>Idée à développer</strong>
+              <p>Expliquer simplement le «&nbsp;free roam&nbsp;» et situer EVA (création, réseau d'arènes, jeu After-H) dans le paysage de l'e-sport. S'appuyer sur la section «&nbsp;Chiffres&nbsp;» (marché des casques, tournois). Question centrale&nbsp;: qu'est-ce qui distingue cet e-sport des autres&nbsp;?</p>
+            </div>
+            <button class="btn btn-ghost art-read" type="button" data-dialog="article-1">
+              Lire l'article
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </article>
+          <article class="art-card reveal" aria-labelledby="art-title-2">
+            <div class="art-top">
+              <span class="art-angle">Portrait</span>
+              <span class="art-num" aria-hidden="true">02</span>
+            </div>
+            <h3 class="art-title" id="art-title-2">Game Master, chef d'orchestre de l'arène</h3>
+            <p class="art-byline">Par <span class="ph">[Prénom Nom]</span></p>
+            <p class="art-chapo"><span class="ph">[Chapeau de l'article : 2 à 3 phrases qui donnent l'essentiel et donnent envie de lire.]</span></p>
+            <!-- ⚠ Bloc de travail : à supprimer avant le rendu -->
+            <div class="todo">
+              <strong>Idée à développer</strong>
+              <p>Faire le portrait du Game Master interviewé&nbsp;: son parcours, sa formation, une journée type, son rôle de sécurité et d'animation, ce qu'il aime et ce qui est difficile dans ce métier. Sujet compatible avec le concours «&nbsp;Je filme le métier qui me plaît&nbsp;».</p>
+            </div>
+            <button class="btn btn-ghost art-read" type="button" data-dialog="article-2">
+              Lire l'article
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </article>
+          <article class="art-card reveal" aria-labelledby="art-title-3">
+            <div class="art-top">
+              <span class="art-angle">Entretien</span>
+              <span class="art-num" aria-hidden="true">03</span>
+            </div>
+            <h3 class="art-title" id="art-title-3">Sous le casque&nbsp;: entretien avec un joueur</h3>
+            <p class="art-byline">Par <span class="ph">[Prénom Nom]</span></p>
+            <p class="art-chapo"><span class="ph">[Chapeau de l'article : 2 à 3 phrases qui donnent l'essentiel et donnent envie de lire.]</span></p>
+            <!-- ⚠ Bloc de travail : à supprimer avant le rendu -->
+            <div class="todo">
+              <strong>Idée à développer</strong>
+              <p>Questions-réponses avec l'un des trois joueurs&nbsp;: comment il a découvert EVA, ses sensations, l'effort physique, le rôle de l'équipe, la compétition. Pour le titre final, choisir une phrase forte prononcée pendant l'entretien.</p>
+            </div>
+            <button class="btn btn-ghost art-read" type="button" data-dialog="article-3">
+              Lire l'article
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </article>
+          <article class="art-card reveal" aria-labelledby="art-title-4">
+            <div class="art-top">
+              <span class="art-angle">Analyse</span>
+              <span class="art-num" aria-hidden="true">04</span>
+            </div>
+            <h3 class="art-title" id="art-title-4">Une discipline d'avenir&nbsp;?</h3>
+            <p class="art-byline">Par <span class="ph">[Prénom Nom]</span></p>
+            <p class="art-chapo"><span class="ph">[Chapeau de l'article : 2 à 3 phrases qui donnent l'essentiel et donnent envie de lire.]</span></p>
+            <!-- ⚠ Bloc de travail : à supprimer avant le rendu -->
+            <div class="todo">
+              <strong>Idée à développer</strong>
+              <p>Mettre en balance atouts et limites&nbsp;: prix d'une partie, effort physique, accessibilité, mal des transports, reconnaissance face à l'e-sport «&nbsp;classique&nbsp;», évolution du marché des casques. Croiser au moins une source extérieure à EVA pour garder un regard critique.</p>
+            </div>
+            <button class="btn btn-ghost art-read" type="button" data-dialog="article-4">
+              Lire l'article
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 · PHOTOS ============ -->
+    <section class="section section-alt section-dark" id="photos" aria-labelledby="t-photos">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">03</span>
+          <p class="eyebrow">En images</p>
+          <h2 id="t-photos">Une partie, image par image</h2>
+          <p class="section-intro">Du briefing au tableau des scores, une série de photographies prises pendant le tournage. Cliquez sur une photo pour l'agrandir.</p>
+        </header>
+
+        <div class="g-grid">
+          <figure class="g-item g-wide reveal">
+            <button class="g-open" type="button" data-full="img/arena-wide.jpg" aria-label="Agrandir la photo : Vue d'ensemble de l'arène pendant une partie.">
+              <img src="img/arena-wide.jpg" alt="Vue d'ensemble de l'arène : plusieurs joueurs équipés de casques sur le grand sol à motifs noir et blanc." loading="lazy" width="1600" height="900">
+            </button>
+            <span class="g-plan">Plan large</span>
+            <span class="g-provisional">Image provisoire</span>
+            <figcaption>
+              <span class="g-caption">Vue d'ensemble de l'arène pendant une partie. <span class="ph">[Légende à préciser : qui, quoi, où]</span></span>
+              <span class="g-credit">Photo&nbsp;: <span class="ph">[Nom]</span></span>
+            </figcaption>
+          </figure>
+          <figure class="g-item g-tall reveal">
+            <button class="g-open" type="button" data-full="img/duel.jpg" aria-label="Agrandir la photo : Deux joueurs progressent côte à côte, armes pointées.">
+              <img src="img/duel.jpg" alt="Deux joueurs casqués avancent côte à côte, armes pointées, devant un mur graphique." loading="lazy" width="1600" height="900">
+            </button>
+            <span class="g-plan">Plan rapproché</span>
+            <span class="g-provisional">Image provisoire</span>
+            <figcaption>
+              <span class="g-caption">Deux joueurs progressent côte à côte, armes pointées. <span class="ph">[Légende à préciser : qui, quoi, où]</span></span>
+              <span class="g-credit">Photo&nbsp;: <span class="ph">[Nom]</span></span>
+            </figcaption>
+          </figure>
+          <div class="g-item g-todo reveal">
+            <span class="g-plan">Gros plan</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            <p><strong>Photo à ajouter</strong><br>le casque de réalité virtuelle sur le visage d'un joueur</p>
+          </div>
+          <figure class="g-item reveal">
+            <button class="g-open" type="button" data-full="img/itw-gamemaster.jpg" aria-label="Agrandir la photo : Le Game Master de l'arène.">
+              <img src="img/itw-gamemaster.jpg" alt="Portrait du Game Master, assis devant l'arène." loading="lazy" width="1600" height="900">
+            </button>
+            <span class="g-plan">Portrait</span>
+            <span class="g-provisional">Image provisoire</span>
+            <figcaption>
+              <span class="g-caption">Le Game Master de l'arène. <span class="ph">[Légende à préciser : qui, quoi, où]</span></span>
+              <span class="g-credit">Photo&nbsp;: <span class="ph">[Nom]</span></span>
+            </figcaption>
+          </figure>
+          <figure class="g-item reveal">
+            <button class="g-open" type="button" data-full="img/arena-match.jpg" aria-label="Agrandir la photo : Les joueurs se déplacent et se mettent à couvert.">
+              <img src="img/arena-match.jpg" alt="Des joueurs équipés de casques se déplacent dans l'arène au sol noir et blanc." loading="lazy" width="1600" height="900">
+            </button>
+            <span class="g-plan">Plan moyen</span>
+            <span class="g-provisional">Image provisoire</span>
+            <figcaption>
+              <span class="g-caption">Les joueurs se déplacent et se mettent à couvert. <span class="ph">[Légende à préciser : qui, quoi, où]</span></span>
+              <span class="g-credit">Photo&nbsp;: <span class="ph">[Nom]</span></span>
+            </figcaption>
+          </figure>
+          <div class="g-item g-todo reveal">
+            <span class="g-plan">Détail</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            <p><strong>Photo à ajouter</strong><br>l'arme factice ou les mains d'un joueur</p>
+          </div>
+          <div class="g-item g-todo reveal">
+            <span class="g-plan">Plan moyen</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            <p><strong>Photo à ajouter</strong><br>le briefing du Game Master avant la partie</p>
+          </div>
+          <figure class="g-item g-wide reveal">
+            <button class="g-open" type="button" data-full="img/gameplay.jpg" aria-label="Agrandir la photo : Dans le casque : une base enneigée et le score Alliance contre Rebels.">
+              <img src="img/gameplay.jpg" alt="Capture du jeu : une base futuriste dans la neige, avec le score en haut de l'écran." loading="lazy" width="1600" height="900">
+            </button>
+            <span class="g-plan">Capture d'écran</span>
+            <span class="g-provisional">Image provisoire</span>
+            <figcaption>
+              <span class="g-caption">Dans le casque : une base enneigée et le score Alliance contre Rebels. <span class="ph">[Légende à préciser : qui, quoi, où]</span></span>
+              <span class="g-credit">Photo&nbsp;: <span class="ph">[Nom]</span></span>
+            </figcaption>
+          </figure>
+          <div class="g-item g-todo reveal">
+            <span class="g-plan">Ambiance</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            <p><strong>Photo à ajouter</strong><br>l'accueil, les spectateurs ou l'écran des scores</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · L'ARÈNE ============ -->
+    <section class="section" id="arene" aria-labelledby="t-arene">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">04</span>
+          <p class="eyebrow">Dans l'arène</p>
+          <h2 id="t-arene">Observer une partie</h2>
+          <p class="section-intro">Pendant le tournage, nous avons suivi une session du début à la fin, de l'équipement des joueurs jusqu'à l'affichage des scores.</p>
+        </header>
+
+        <ol class="steps" role="list">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <h3>L'équipement</h3>
+            <p>Les joueurs enfilent le casque et prennent en main une arme factice. Le Game Master ajuste le matériel avant le départ.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">02</span>
+            <h3>Le briefing</h3>
+            <p>Le <strong>Game Master</strong> rappelle les règles, les commandes et les consignes de sécurité.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">03</span>
+            <h3>Le match</h3>
+            <p>Deux équipes s'affrontent sur une carte virtuelle. Les joueurs se déplacent, se mettent à couvert et communiquent en permanence.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">04</span>
+            <h3>Le débrief</h3>
+            <p>À la fin du match, scores et statistiques s'affichent. Les joueurs reviennent sur leur partie.</p>
+          </li>
+        </ol>
+
+        <!-- Comparateur salle / jeu -->
+        <div class="compare-block reveal">
+          <div class="compare-text">
+            <h3>Deux mondes, un seul match</h3>
+            <p>Depuis la salle, on voit des joueurs se déplacer dans un grand espace vide. Dans leur casque, ils évoluent dans une base enneigée. <strong>Faites glisser</strong> le curseur pour comparer les deux points de vue.</p>
+          </div>
+          <div class="compare" id="compare" style="--pos:50%">
+            <img class="compare-img" src="img/gameplay.jpg" alt="Vue dans le jeu : une base futuriste dans la neige, avec le score Alliance contre Rebels en haut de l'écran." loading="lazy" width="1600" height="900">
+            <div class="compare-top">
+              <img class="compare-img" src="img/arena-match.jpg" alt="Vue réelle : des joueurs équipés de casques se déplacent dans l'arène au sol noir et blanc." loading="lazy" width="1600" height="900">
+            </div>
+            <span class="compare-tag tag-left" aria-hidden="true">Dans la salle</span>
+            <span class="compare-tag tag-right" aria-hidden="true">Dans le casque</span>
+            <span class="compare-handle" aria-hidden="true"><span></span></span>
+            <label class="sr-only" for="compareRange">Comparer la vue de la salle et la vue dans le jeu</label>
+            <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="50" aria-valuetext="50 % salle, 50 % jeu">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 05 · LES INTERVIEWS ============ -->
+    <section class="section section-alt section-dark" id="interviews" aria-labelledby="t-interviews">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">05</span>
+          <p class="eyebrow">Le documentaire</p>
+          <h2 id="t-interviews">Les interviews</h2>
+          <p class="section-intro">
+            Nous avons interrogé un Game Master, qui travaille dans l'arène, et trois joueurs.
+            Deux regards complémentaires&nbsp;: celui de l'organisation et celui des pratiquants.
+            Sélectionnez une interview dans la liste.
+          </p>
+        </header>
+
+        <div class="film-layout">
+          <div class="video-shell reveal">
+            <div class="video-wrap">
+            <div class="video-frame" id="ytFrame">
+              <!-- Façade : l'iframe YouTube ne se charge qu'au clic (plus rapide, plus respectueux de la vie privée) -->
+              <button class="yt-facade" id="ytFacade" type="button" aria-label="Lancer l'interview">
+                <img id="ytThumb" src="img/itw-gamemaster.jpg" alt="" width="1280" height="720">
+                <span class="yt-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                </span>
+                <span class="yt-meta" aria-hidden="true">
+                  <span class="yt-badge" id="ytBadge">Interview 1/4</span>
+                  <span class="yt-title" id="ytTitle">Le Game Master</span>
+                </span>
+              </button>
+              <div id="ytPlayer" class="yt-player"></div>
+            </div>
+            <span class="hud-corner tl" aria-hidden="true"></span><span class="hud-corner br" aria-hidden="true"></span>
+            </div>
+            <div class="video-info">
+              <h3 id="vTitle">Le Game Master</h3>
+              <p id="vDesc"></p>
+            </div>
+            <p class="yt-note" id="ytNote" role="status"></p>
+          </div>
+
+          <aside class="film-aside reveal" aria-labelledby="t-itw-list">
+            <h3 class="aside-title" id="t-itw-list">4 interviews</h3>
+            <ol class="itw-list" id="itwList"></ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · DONNÉES ============ -->
+    <section class="section" id="donnees" aria-labelledby="t-donnees">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">06</span>
+          <p class="eyebrow">En chiffres</p>
+          <h2 id="t-donnees">Ce que disent les données</h2>
+          <p class="section-intro">Le marché des casques de réalité virtuelle et les tournois d'After-H, le jeu d'EVA&nbsp;: quelques repères chiffrés pour situer cette pratique, sources à l'appui.</p>
+        </header>
+
+        <dl class="kpis reveal">
+          <div class="kpi">
+            <dt>Casques de réalité virtuelle et augmentée livrés dans le monde en 2021, un record</dt>
+            <dd>11,2&nbsp;millions</dd>
+            <dd class="kpi-src">Source&nbsp;: IDC, mars 2025</dd>
+          </div>
+          <div class="kpi">
+            <dt>Gains distribués lors de 25 tournois d'After-H entre 2021 et 2025</dt>
+            <dd>138&nbsp;060&nbsp;$</dd>
+            <dd class="kpi-src">Source&nbsp;: Esports Earnings</dd>
+          </div>
+          <div class="kpi">
+            <dt>Plus gros cash prize d'After-H, lors de l'EVA CDF 2024</dt>
+            <dd>21&nbsp;600&nbsp;$</dd>
+            <dd class="kpi-src">Source&nbsp;: Esports Earnings</dd>
+          </div>
+        </dl>
+
+        <div class="charts">
+          <figure class="chart-card reveal" aria-labelledby="c1-title">
+            <h3 class="chart-title" id="c1-title">Casques de réalité virtuelle et augmentée livrés dans le monde</h3>
+            <p class="chart-sub">En millions d'unités, par année</p>
+            <div class="chart chart-col" id="chartHeadsets"></div>
+            <p class="chart-key">
+              <span class="key-solid" aria-hidden="true"></span> Chiffre publié par IDC
+              <span class="key-hatch" aria-hidden="true"></span> Estimation calculée à partir des variations publiées par IDC (−23,5&nbsp;% en 2023, +10&nbsp;% en 2024)
+            </p>
+            <figcaption class="chart-read">
+              <strong>Lecture&nbsp;:</strong> après un pic en 2021, porté par la pandémie, les livraisons de casques ont reculé deux années de suite avant de repartir légèrement en 2024.
+            </figcaption>
+            <details class="chart-table">
+              <summary>Voir les données en tableau</summary>
+              <div id="tableHeadsets"></div>
+            </details>
+            <p class="chart-src">Sources&nbsp;: IDC, communiqués du <a href="https://www.idc.com/resource-center/press-releases/global-shipments-of-ar-vr-headsets-decline-sharply-in-2022-following-the-prior-years-strong-results-according-to-idc/" target="_blank" rel="noopener">8 mars 2023</a>, du <a href="https://www.idc.com/resource-center/press-releases/ar-vr-headsets-surged-during-the-holiday-season-2023-according-to-idc/" target="_blank" rel="noopener">5 mars 2024</a> et du <a href="https://www.idc.com/resource-center/press-releases/growth-expected-to-pause-for-ar-vr-headsets-according-to-idc/" target="_blank" rel="noopener">25 mars 2025</a>.</p>
+          </figure>
+
+          <figure class="chart-card reveal" aria-labelledby="c2-title">
+            <h3 class="chart-title" id="c2-title">Les plus gros cash prizes d'After-H, le jeu d'EVA</h3>
+            <p class="chart-sub">Montant total distribué par tournoi, en dollars</p>
+            <div class="chart chart-bar" id="chartPrizes"></div>
+            <figcaption class="chart-read">
+              <strong>Lecture&nbsp;:</strong> les compétitions d'After-H restent modestes&nbsp;: 138&nbsp;060&nbsp;$ distribués au total en quatre ans. Les trois plus grosses dotations reviennent à des tournois baptisés «&nbsp;Coupe de France&nbsp;» (CDF).
+            </figcaption>
+            <details class="chart-table">
+              <summary>Voir les données en tableau</summary>
+              <div id="tablePrizes"></div>
+            </details>
+            <p class="chart-src">Source&nbsp;: <a href="https://www.esportsearnings.com/games/826-after-h/largest-tournaments" target="_blank" rel="noopener">Esports Earnings, «&nbsp;Largest Prize Pools For After-H&nbsp;»</a>, consulté le 27&nbsp;novembre&nbsp;2026.</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 · LEXIQUE ============ -->
+    <section class="section section-alt" id="lexique" aria-labelledby="t-lexique">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">07</span>
+          <p class="eyebrow">Lexique</p>
+          <h2 id="t-lexique">Les mots à connaître</h2>
+          <p class="section-intro">Quelques termes employés par les joueurs et l'équipe d'EVA, expliqués simplement.</p>
+        </header>
+
+        <div class="lexicon">
+          <details class="term reveal" open>
+            <summary><span class="term-word">Réalité virtuelle <abbr title="Virtual Reality">(VR)</abbr></span><span class="term-icon" aria-hidden="true"></span></summary>
+            <p>Technologie qui plonge l'utilisateur dans un monde en 3D grâce à un casque. Quand il tourne la tête, l'image suit ses mouvements, ce qui donne l'impression d'être dans le décor.</p>
+            <p class="term-more"><a href="https://fr.wikipedia.org/wiki/R%C3%A9alit%C3%A9_virtuelle" target="_blank" rel="noopener">En savoir plus sur Wikipédia</a></p>
+          </details>
+          <details class="term reveal">
+            <summary><span class="term-word">E-sport</span><span class="term-icon" aria-hidden="true"></span></summary>
+            <p>La pratique du jeu vidéo en compétition, avec des équipes, des tournois, des classements et parfois du public.</p>
+            <p class="term-more"><a href="https://fr.wikipedia.org/wiki/Sport_%C3%A9lectronique" target="_blank" rel="noopener">En savoir plus sur Wikipédia</a></p>
+          </details>
+          <details class="term reveal">
+            <summary><span class="term-word">Free roam</span><span class="term-icon" aria-hidden="true"></span></summary>
+            <p>«&nbsp;Déplacement libre&nbsp;». Le joueur se déplace réellement dans la salle, sans fil, et son personnage reproduit ses mouvements dans le jeu.</p>
+          </details>
+          <details class="term reveal">
+            <summary><span class="term-word">Game Master</span><span class="term-icon" aria-hidden="true"></span></summary>
+            <p>L'animateur de la partie. Il équipe les joueurs, explique les règles, lance les matchs et surveille que tout se passe en sécurité.</p>
+          </details>
+          <details class="term reveal">
+            <summary><span class="term-word">Map</span><span class="term-icon" aria-hidden="true"></span></summary>
+            <p>La carte, c'est-à-dire le décor virtuel dans lequel se déroule le match. Une même salle physique peut accueillir plusieurs cartes différentes.</p>
+          </details>
+          <details class="term reveal">
+            <summary><span class="term-word">Spawn / Respawn</span><span class="term-icon" aria-hidden="true"></span></summary>
+            <p>Le point d'apparition d'un personnage. Un joueur éliminé «&nbsp;respawn&nbsp;»&nbsp;: il réapparaît pour reprendre la partie.</p>
+          </details>
+          <details class="term reveal">
+            <summary><span class="term-word">Try hard</span><span class="term-icon" aria-hidden="true"></span></summary>
+            <p>Expression de joueurs&nbsp;: se donner à fond pour gagner. On la retrouve écrite sur les murs de l'arène.</p>
+          </details>
+          <details class="term reveal">
+            <summary><span class="term-word">Motion sickness</span><span class="term-icon" aria-hidden="true"></span></summary>
+            <p>Le «&nbsp;mal des transports&nbsp;» que peut provoquer la réalité virtuelle (nausées, vertiges). Il apparaît surtout quand l'image bouge alors que le corps reste immobile. La sensibilité varie selon les personnes.</p>
+            <p class="term-more"><a href="https://fr.wikipedia.org/wiki/Cin%C3%A9tose" target="_blank" rel="noopener">En savoir plus : « Cinétose » sur Wikipédia</a></p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 · SOURCES ============ -->
+    <section class="section" id="sources" aria-labelledby="t-sources">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-num" aria-hidden="true">08</span>
+          <p class="eyebrow">Sources</p>
+          <h2 id="t-sources">Pour aller plus loin</h2>
+          <p class="section-intro">Les documents utilisés pour vérifier les informations de ce webdocumentaire, et des liens pour approfondir le sujet.</p>
+        </header>
+
+        <div class="src-grid">
+          <div class="src-group reveal">
+            <h3>Sur le terrain</h3>
+            <ul>
+              <li>Entretiens réalisés par l'équipe avec un Game Master et trois joueurs, arène EVA de Nanteuil-lès-Meaux, <span class="ph">[date du tournage]</span>.</li>
+              <li><span class="ph">[Ajoutez ici les autres sources de vos articles]</span></li>
+            </ul>
+          </div>
+          <div class="src-group reveal">
+            <h3>Sur EVA</h3>
+            <ul>
+            <li><span class="src-author">EVA</span>, <a href="https://www.eva.gg" target="_blank" rel="noopener">site officiel</a>, consulté le 27 novembre 2026.</li>
+            <li><span class="src-author">EVA</span>, <a href="https://blog.eva.gg/en/about-us" target="_blank" rel="noopener">« About us »</a>, consulté le 27 novembre 2026.</li>
+            <li><span class="src-author">Liquipedia</span>, <a href="https://liquipedia.net/eva/EVA" target="_blank" rel="noopener">« EVA (Esports Virtual Arena) »</a>, consulté le 27 novembre 2026.</li>
+            <li><span class="src-author">Esports Earnings</span>, <a href="https://www.esportsearnings.com/games/826-after-h/largest-tournaments" target="_blank" rel="noopener">« After-H : Largest Prize Pools »</a>, consulté le 27 novembre 2026.</li>
+            </ul>
+          </div>
+          <div class="src-group reveal">
+            <h3>Réalité virtuelle et e-sport</h3>
+            <ul>
+            <li><span class="src-author">IDC</span>, <a href="https://www.idc.com/resource-center/press-releases/global-shipments-of-ar-vr-headsets-decline-sharply-in-2022-following-the-prior-years-strong-results-according-to-idc/" target="_blank" rel="noopener">« Global Shipments of AR/VR Headsets Decline Sharply in 2022… »</a>, 8 mars 2023.</li>
+            <li><span class="src-author">IDC</span>, <a href="https://www.idc.com/resource-center/press-releases/ar-vr-headsets-surged-during-the-holiday-season-2023-according-to-idc/" target="_blank" rel="noopener">« AR/VR Headsets Surged During the Holiday Season 2023… »</a>, 5 mars 2024.</li>
+            <li><span class="src-author">IDC</span>, <a href="https://www.idc.com/resource-center/press-releases/growth-expected-to-pause-for-ar-vr-headsets-according-to-idc/" target="_blank" rel="noopener">« Growth Expected to Pause for AR/VR Headsets… »</a>, 25 mars 2025.</li>
+            <li><span class="src-author">France Esports</span>, <a href="https://www.france-esports.org/wp-content/uploads/2023/10/Barometre-France-Esports-2023-Rapport.pdf" target="_blank" rel="noopener">Baromètre France Esports 2023 (PDF)</a>, octobre 2023.</li>
+            </ul>
+          </div>
+          <div class="src-group reveal">
+            <h3>Définitions</h3>
+            <ul>
+            <li><span class="src-author">Wikipédia</span>, <a href="https://fr.wikipedia.org/wiki/R%C3%A9alit%C3%A9_virtuelle" target="_blank" rel="noopener">« Réalité virtuelle »</a>, consulté le 27 novembre 2026.</li>
+            <li><span class="src-author">Wikipédia</span>, <a href="https://fr.wikipedia.org/wiki/Sport_%C3%A9lectronique" target="_blank" rel="noopener">« Sport électronique »</a>, consulté le 27 novembre 2026.</li>
+            <li><span class="src-author">Wikipédia</span>, <a href="https://fr.wikipedia.org/wiki/Cin%C3%A9tose" target="_blank" rel="noopener">« Cinétose »</a>, consulté le 27 novembre 2026.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONCLUSION ============ -->
+    <section class="outro" aria-labelledby="t-outro">
+      <div class="container outro-inner reveal">
+        <p class="eyebrow">Pour conclure</p>
+        <h2 id="t-outro">L'e-sport en réalité virtuelle,<br><span>une discipline d'avenir&nbsp;?</span></h2>
+        <p class="outro-text">Coût, effort physique, reconnaissance dans le monde de l'e-sport&nbsp;: les témoignages recueillis ouvrent autant de questions qu'ils apportent de réponses.</p>
+        <a class="btn btn-ghost" href="#interviews">Revoir les interviews</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">EVA<span class="brand-sub">le doc</span></span>
+        <p>Un web-documentaire réalisé dans le cadre de la SAE 302.</p>
+      </div>
+      <dl class="credits">
+        <div><dt>Réalisation</dt><dd>Tom Pelloile</dd><dd>Mathias Bara</dd><dd>Aveli Varvariuc</dd><dd>Ariston Gassant</dd></div>
+        <div><dt>Tournage</dt><dd>Arène EVA</dd><dd>Nanteuil-lès-Meaux</dd></div>
+        <div><dt>Merci à</dt><dd>- Game Master</dd><dd>- Joueur 1</dd><dd>- Joueur 2</dd><dd>- Joueur 3</dd></div>
+      </dl>
+      <div class="footer-links">
+        <button class="legal-open" type="button" data-dialog="legal" aria-haspopup="dialog">Mentions légales</button>
+        <a class="to-top" href="#haut">Retour en haut ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ POP-UP · MENTIONS LÉGALES ============ -->
+  <!-- Les passages entre [crochets] surlignés sont à compléter -->
+  <dialog class="legal" id="legal" aria-labelledby="legal-title">
+    <div class="legal-head">
+      <h2 id="legal-title">Mentions légales</h2>
+      <button class="legal-close" type="button" data-dialog-close aria-label="Fermer les mentions légales">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="legal-body">
+      <section>
+        <h3>Éditeur du site</h3>
+        <p>
+          Ce web-documentaire est un projet étudiant non commercial, réalisé dans le cadre de la SAE 302 par
+          Tom Pelloile, Mathias Bara, Aveli Varvariuc et Ariston Gassant,
+          étudiants en BUT MMI (Métiers du Multimédia et de l'Internet) à l'IUT de Champs-sur-Marne (Antenne de Meaux).
+        </p>
+        <p>Contact&nbsp;: <span class="ph">[adresse e-mail]</span></p>
+        <p>Directeur de la publication&nbsp;: <span class="ph">[un des quatre noms]</span></p>
+      </section>
+
+      <section>
+        <h3>Hébergement</h3>
+        <p><span class="ph">[Nom de l'hébergeur]</span> — <span class="ph">[adresse postale]</span> — <span class="ph">[téléphone]</span></p>
+      </section>
+
+      <section>
+        <h3>Propriété intellectuelle</h3>
+        <p>
+          Les vidéos, photographies et enregistrements sonores présentés sur ce site ont été réalisés par l'équipe du projet
+          à l'arène EVA de Nanteuil-lès-Meaux. Toute reproduction ou réutilisation sans autorisation est interdite.
+        </p>
+        <p>
+          «&nbsp;EVA&nbsp;» est une marque appartenant à son propriétaire. Ce web-documentaire est un projet étudiant
+          indépendant.
+        </p>
+      </section>
+
+      <section>
+        <h3>Droit à l'image</h3>
+        <p>
+          Les personnes filmées et interviewées ont donné leur accord pour la diffusion de leur image et de leur voix
+          dans le cadre de ce projet. Pour demander le retrait d'un contenu, écrivez à <span class="ph">[adresse e-mail]</span>.
+        </p>
+      </section>
+
+      <section>
+        <h3>Données personnelles</h3>
+        <p>
+          Ce site ne collecte aucune donnée personnelle&nbsp;: il ne comporte ni formulaire, ni compte, ni outil de mesure d'audience.
+        </p>
+      </section>
+
+      <section>
+        <h3>Cookies et services tiers</h3>
+        <ul>
+          <li><strong>Vos préférences</strong> (mode jour/nuit, taille du texte, animations) sont enregistrées dans votre navigateur. Elles restent sur votre appareil et ne sont transmises à personne.</li>
+          <li><strong>YouTube</strong>&nbsp;: les interviews ne se chargent que lorsque vous lancez une vidéo, via le mode «&nbsp;confidentialité renforcée&nbsp;» (youtube-nocookie.com). À ce moment-là, des données comme votre adresse IP sont transmises à Google, selon sa <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">politique de confidentialité</a>.</li>
+          <li><strong>Google Fonts</strong>&nbsp;: les polices du site sont chargées depuis les serveurs de Google, ce qui leur transmet votre adresse IP.</li>
+        </ul>
+        <p>Pour toute question, vous pouvez nous écrire ou contacter la <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.</p>
+      </section>
+
+      <section>
+        <h3>Crédits</h3>
+        <p>
+          Réalisation&nbsp;: Tom Pelloile, Mathias Bara, Aveli Varvariuc, Ariston Gassant.<br>
+          Polices&nbsp;: Bebas Neue, Inter et Unbounded (Google Fonts, licence SIL Open Font License).
+        </p>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- ============ ARTICLES (fenêtres de lecture) ============ -->
+  <dialog class="legal reader" id="article-1" aria-labelledby="article-1-title">
+    <div class="legal-head">
+      <div>
+        <p class="reader-angle">Enquête</p>
+        <h2 id="article-1-title">L'e-sport en réalité virtuelle, de quoi parle-t-on&nbsp;?</h2>
+      </div>
+      <button class="legal-close" type="button" data-dialog-close aria-label="Fermer l'article">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="legal-body reader-body">
+      <p class="reader-byline">Par <span class="ph">[Prénom Nom]</span> · <span class="ph">[date]</span></p>
+      <p class="reader-chapo"><span class="ph">[Chapeau de l'article]</span></p>
+      <h3><span class="ph">[Intertitre]</span></h3>
+      <p><span class="ph">[Corps de l'article. Écrit journalistique : des faits vérifiés, des citations attribuées, pas d'opinion non signalée.]</span></p>
+      <blockquote><span class="ph">[Une citation forte tirée d'un entretien]</span><cite><span class="ph">[Nom, fonction]</span></cite></blockquote>
+      <h3><span class="ph">[Intertitre]</span></h3>
+      <p><span class="ph">[Suite de l'article.]</span></p>
+      <p class="reader-sources"><strong>Sources&nbsp;:</strong> <span class="ph">[liens vers les sources utilisées]</span></p>
+    </div>
+  </dialog>
+
+  <dialog class="legal reader" id="article-2" aria-labelledby="article-2-title">
+    <div class="legal-head">
+      <div>
+        <p class="reader-angle">Portrait</p>
+        <h2 id="article-2-title">Game Master, chef d'orchestre de l'arène</h2>
+      </div>
+      <button class="legal-close" type="button" data-dialog-close aria-label="Fermer l'article">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="legal-body reader-body">
+      <p class="reader-byline">Par <span class="ph">[Prénom Nom]</span> · <span class="ph">[date]</span></p>
+      <p class="reader-chapo"><span class="ph">[Chapeau de l'article]</span></p>
+      <h3><span class="ph">[Intertitre]</span></h3>
+      <p><span class="ph">[Corps de l'article. Écrit journalistique : des faits vérifiés, des citations attribuées, pas d'opinion non signalée.]</span></p>
+      <blockquote><span class="ph">[Une citation forte tirée d'un entretien]</span><cite><span class="ph">[Nom, fonction]</span></cite></blockquote>
+      <h3><span class="ph">[Intertitre]</span></h3>
+      <p><span class="ph">[Suite de l'article.]</span></p>
+      <p class="reader-sources"><strong>Sources&nbsp;:</strong> <span class="ph">[liens vers les sources utilisées]</span></p>
+    </div>
+  </dialog>
+
+  <dialog class="legal reader" id="article-3" aria-labelledby="article-3-title">
+    <div class="legal-head">
+      <div>
+        <p class="reader-angle">Entretien</p>
+        <h2 id="article-3-title">Sous le casque&nbsp;: entretien avec un joueur</h2>
+      </div>
+      <button class="legal-close" type="button" data-dialog-close aria-label="Fermer l'article">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="legal-body reader-body">
+      <p class="reader-byline">Par <span class="ph">[Prénom Nom]</span> · <span class="ph">[date]</span></p>
+      <p class="reader-chapo"><span class="ph">[Chapeau de l'article]</span></p>
+      <h3><span class="ph">[Intertitre]</span></h3>
+      <p><span class="ph">[Corps de l'article. Écrit journalistique : des faits vérifiés, des citations attribuées, pas d'opinion non signalée.]</span></p>
+      <blockquote><span class="ph">[Une citation forte tirée d'un entretien]</span><cite><span class="ph">[Nom, fonction]</span></cite></blockquote>
+      <h3><span class="ph">[Intertitre]</span></h3>
+      <p><span class="ph">[Suite de l'article.]</span></p>
+      <p class="reader-sources"><strong>Sources&nbsp;:</strong> <span class="ph">[liens vers les sources utilisées]</span></p>
+    </div>
+  </dialog>
+
+  <dialog class="legal reader" id="article-4" aria-labelledby="article-4-title">
+    <div class="legal-head">
+      <div>
+        <p class="reader-angle">Analyse</p>
+        <h2 id="article-4-title">Une discipline d'avenir&nbsp;?</h2>
+      </div>
+      <button class="legal-close" type="button" data-dialog-close aria-label="Fermer l'article">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="legal-body reader-body">
+      <p class="reader-byline">Par <span class="ph">[Prénom Nom]</span> · <span class="ph">[date]</span></p>
+      <p class="reader-chapo"><span class="ph">[Chapeau de l'article]</span></p>
+      <h3><span class="ph">[Intertitre]</span></h3>
+      <p><span class="ph">[Corps de l'article. Écrit journalistique : des faits vérifiés, des citations attribuées, pas d'opinion non signalée.]</span></p>
+      <blockquote><span class="ph">[Une citation forte tirée d'un entretien]</span><cite><span class="ph">[Nom, fonction]</span></cite></blockquote>
+      <h3><span class="ph">[Intertitre]</span></h3>
+      <p><span class="ph">[Suite de l'article.]</span></p>
+      <p class="reader-sources"><strong>Sources&nbsp;:</strong> <span class="ph">[liens vers les sources utilisées]</span></p>
+    </div>
+  </dialog>
+
+  <!-- ============ VISIONNEUSE PHOTO ============ -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo agrandie">
+    <button class="lb-close" type="button" data-dialog-close aria-label="Fermer la photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Photo précédente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" type="button" aria-label="Photo suivante">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
