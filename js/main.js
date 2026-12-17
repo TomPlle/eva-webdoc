@@ -12,29 +12,29 @@
 // (un lien youtu.be/AbCdEf12345 ou un lien complet fonctionne aussi)
 const INTERVIEWS = [
   {
-    youtubeId: "",
-    name: "Le Game Master",
+    youtubeId: "rEVVs4Aszh0",
+    name: "Bastien",
     role: "Game Master",
     desc: "Son rôle au quotidien : accueil des joueurs, briefing, sécurité et animation des parties.",
     thumb: "img/itw-gamemaster.jpg"
   },
   {
-    youtubeId: "",
-    name: "Joueur 1",
+    youtubeId: "7IdIi_HPbYw",
+    name: "Anthony",
     role: "Joueur",
     desc: "Ses premières sensations sous le casque et son regard sur l'expérience.",
     thumb: "img/itw-joueur1.jpg"
   },
   {
-    youtubeId: "",
-    name: "Joueur 2",
+    youtubeId: "qg4w5M5m17A",
+    name: "Alan",
     role: "Joueur",
     desc: "Sa pratique en équipe : stratégie, communication et compétition.",
     thumb: "img/itw-joueur2.jpg"
   },
   {
-    youtubeId: "",
-    name: "Joueur 3",
+    youtubeId: "an4GPBjdR84",
+    name: "Mathis",
     role: "Joueur",
     desc: "Son regard sur la réalité virtuelle comme pratique sportive.",
     thumb: "img/itw-joueur3.jpg"
