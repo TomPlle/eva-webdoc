@@ -2,6 +2,25 @@
    EVA — Web-documentaire
    Thème : noir & blanc graphique (comme les murs de l'arène)
    + deux couleurs d'équipe : orange (Alliance) / bleu (Rebels)
+
+   SOMMAIRE RAPIDE
+   Ligne 26 : couleurs et thèmes jour/nuit
+   Ligne 110 : base HTML (corps, liens, titres, conteneur)
+   Ligne 186 : en-tête et navigation
+   Ligne 375 : boutons
+   Ligne 412 : hero
+   Ligne 595 : bandeau défilant
+   Ligne 624 : structure commune des sections
+   Ligne 705 : interviews YouTube
+   Ligne 858 : étapes de l'arène et comparateur
+   Ligne 977 : lecteur audio
+   Ligne 1144 : lexique
+   Ligne 1194 : conclusion
+   Ligne 1234 : pied de page et fenêtres
+   Ligne 1414 : livrables (articles, galerie, données, sources)
+   Ligne 1834 : apparitions au défilement
+   Ligne 1843 : responsive
+   Ligne 1898 : préférence animations réduites
    ========================================================= */
 
 /* ---------- 1. Couleurs (mode nuit par défaut) ---------- */

@@ -1,5 +1,21 @@
 /* =========================================================
    EVA — Web-documentaire · scripts
+
+   SOMMAIRE RAPIDE
+   Ligne 28 : configuration des interviews
+   Ligne 80 : mode jour/nuit
+   Ligne 110 : accessibilité : texte et animations
+   Ligne 163 : en-tête, menu mobile et lien actif
+   Ligne 203 : apparitions au défilement
+   Ligne 223 : lecteur MP3
+   Ligne 346 : interviews YouTube
+   Ligne 513 : comparateur salle / jeu
+   Ligne 529 : fenêtres (articles, mentions légales)
+   Ligne 563 : galerie photo
+   Ligne 606 : graphiques et tableaux de données
+
+   Les grosses variables de contenu (notamment INTERVIEWS) se trouvent
+   tout en haut du fichier.
    ========================================================= */
 
 /* ---------------------------------------------------------
